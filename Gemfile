@@ -35,10 +35,10 @@ group :development, :test do
   gem "govuk_schemas"
   gem "govuk_test"
   gem "listen"
-  gem "pact", "~> 1.67", require: false
-  gem "pact_broker-client"
+  gem "pact", require: false
   gem "pry-byebug"
   gem "pry-rails"
+  gem "rspec"
   gem "rspec-rails"
   gem "rubocop-govuk"
 end
