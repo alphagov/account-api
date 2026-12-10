@@ -30,7 +30,6 @@ gem "sidekiq-scheduler", "6.0.2"
 group :development, :test do
   gem "awesome_print"
   gem "bullet"
-  gem "database_cleaner-active_record"
   gem "factory_bot_rails"
   gem "govuk_schemas"
   gem "govuk_test"

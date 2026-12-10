@@ -116,10 +116,6 @@ GEM
     crass (1.0.9)
     dalli (5.5.0)
       logger
-    database_cleaner-active_record (2.2.2)
-      activerecord (>= 5.a)
-      database_cleaner-core (~> 2.0)
-    database_cleaner-core (2.0.1)
     date (3.6.0)
     diff-lcs (1.6.2)
     domain_name (0.7.20261117)
@@ -526,7 +522,6 @@ GEM
     parser (3.3.11.1)
       ast (~> 2.4.1)
       racc
-    pg (1.7.1)
     pg (1.7.1-aarch64-linux)
     pg (1.7.1-arm64-darwin)
     pg (1.7.1-x86_64-linux)
@@ -779,7 +774,6 @@ DEPENDENCIES
   bullet
   connection_pool (< 4)
   dalli
-  database_cleaner-active_record
   factory_bot_rails
   gds-api-adapters
   gds-sso
