@@ -18,12 +18,7 @@ private
   end
 
   def oidc_client
-    @oidc_client ||=
-      if Rails.env.development?
-        OidcClient::Fake.new
-      else
-        OidcClient.new
-      end
+    @oidc_client ||= Rails.application.config.oidc_client_class.new
   end
 
   def capture_sensitive_exception(error, extra_info = {})
