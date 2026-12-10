@@ -30,15 +30,14 @@ gem "sidekiq-scheduler", "6.0.2"
 group :development, :test do
   gem "awesome_print"
   gem "bullet"
-  gem "database_cleaner-active_record"
   gem "factory_bot_rails"
   gem "govuk_schemas"
   gem "govuk_test"
   gem "listen"
-  gem "pact", "~> 1.67", require: false
-  gem "pact_broker-client"
+  gem "pact", require: false
   gem "pry-byebug"
   gem "pry-rails"
+  gem "rspec"
   gem "rspec-rails"
   gem "rubocop-govuk"
 end
