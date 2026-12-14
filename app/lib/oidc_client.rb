@@ -4,6 +4,7 @@ require "openid_connect"
 class OidcClient
   class OAuthFailure < RuntimeError; end
   class BackchannelLogoutFailure < RuntimeError; end
+  class BackchannelLogoutInvalid < RuntimeError; end
 
   attr_reader :client_id,
               :provider_uri
@@ -120,6 +121,8 @@ class OidcClient
     raise BackchannelLogoutFailure
   rescue NoMethodError
     raise BackchannelLogoutFailure
+  rescue JSON::JWT::Exception, JSON::JWK::KidNotFound
+    raise BackchannelLogoutInvalid
   end
 
 private
