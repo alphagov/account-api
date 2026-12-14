@@ -9,6 +9,8 @@ class OidcEventsController < ApplicationController
   rescue OidcClient::BackchannelLogoutFailure => e
     capture_sensitive_exception(e, { parameters: params.to_unsafe_hash })
     head :bad_request
+  rescue OidcClient::BackchannelLogoutInvalid
+    head :bad_request
   end
 
 private

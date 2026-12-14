@@ -38,6 +38,17 @@ RSpec.describe "OIDC Backchannel Logout" do
       end
     end
 
+    context "with an token that is invalid" do
+      before do
+        allow(oidc_client).to receive(:logout_token).and_raise(OidcClient::BackchannelLogoutInvalid)
+      end
+
+      it "returns 400" do
+        post(backchannel_logout_path, params:)
+        expect(response).to have_http_status(:bad_request)
+      end
+    end
+
     context "with a valid logout token" do
       it "records a session expiry notice" do
         post(backchannel_logout_path, params:)
