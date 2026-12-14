@@ -190,6 +190,21 @@ RSpec.describe OidcClient do
       signed_jwt = JSON::JWT.new(required_attributes).sign("boop").to_s
       expect { client.logout_token(signed_jwt) }.to raise_error(OidcClient::BackchannelLogoutFailure)
     end
+
+    it "raises a BackchannelLogoutInvalid if the token raises JSON::JWT::InvalidFormat" do
+      allow(LogoutToken).to receive(:decode).and_raise(JSON::JWT::InvalidFormat)
+      expect { client.logout_token(signed_jwt) }.to raise_error(OidcClient::BackchannelLogoutInvalid)
+    end
+
+    it "raises a BackchannelLogoutInvalid if the token raises JSON::JWS::UnexpectedAlgorithm" do
+      allow(LogoutToken).to receive(:decode).and_raise(JSON::JWS::UnexpectedAlgorithm)
+      expect { client.logout_token(signed_jwt) }.to raise_error(OidcClient::BackchannelLogoutInvalid)
+    end
+
+    it "raises a BackchannelLogoutInvalid if the token raises JSON::JWK::Set::KidNotFound" do
+      allow(LogoutToken).to receive(:decode).and_raise(JSON::JWK::Set::KidNotFound)
+      expect { client.logout_token(signed_jwt) }.to raise_error(OidcClient::BackchannelLogoutInvalid)
+    end
   end
 
   def stub_oidc_client(client = nil)
